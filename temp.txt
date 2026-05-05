@@ -1,0 +1,70 @@
+ Project Scaffolded — 30 files across 13 directories                                     
+                                                                                                                                                               
+  smart-it-support-system/                                                                                                                                     
+  ├── backend/                                                                                                                                                 
+  │   ├── main.py                        ← FastAPI app, CORS, lifespan, admin seed                                                                             
+  │   ├── requirements.txt                                                                                                                                     
+  │   └── app/                                                                                                                                                 
+  │       ├── database/database.py       ← SQLite engine, SessionLocal, get_db                                                                                 
+  │       ├── models/models.py           ← User + Ticket ORM models, Enums                                                                                     
+  │       ├── schemas/schemas.py         ← Pydantic request/response contracts                                                                                 
+  │       ├── routes/auth.py             ← POST /auth/login, POST /customers/register                                                                          
+  │       ├── routes/tickets.py          ← All 6 ticket endpoints + token decode                                                                               
+  │       ├── services/auth_service.py   ← Hashing, mock token, seed_admin()                                                                                   
+  │       └── services/ticket_service.py ← Ticket CRUD business logic                                                                                          
+  │
+  ├── frontend/
+  │   ├── index.html + vite.config.js + package.json
+  │   └── src/
+  │       ├── App.jsx                    ← React Router + role-based guards
+  │       ├── index.css                  ← Full custom stylesheet
+  │       ├── api/client.js              ← Axios + Bearer token interceptor
+  │       ├── components/Navbar.jsx + StatusBadge.jsx
+  │       └── pages/
+  │           ├── LoginPage.jsx          ← Login / Register tabs
+  │           ├── CustomerDashboard.jsx  ← Submit form + My Tickets table
+  │           ├── AdminDashboard.jsx     ← All tickets + inline assign/status
+  │           └── TicketDetails.jsx      ← Single ticket read-only view
+  │
+  ├── docs/SAD_V1.md                     ← Full 4+1 SAD with 5 PlantUML diagrams
+  └── README.md
+
+  ---
+  Start the Backend
+
+  cd smart-it-support-system/backend
+  python -m venv venv && venv\Scripts\activate
+  
+  uvicorn main:app --reload --port 8000
+  API → http://localhost:8000 | Swagger UI → http://localhost:8000/docs
+
+  Start the Frontend
+
+  cd smart-it-support-system/frontend
+  npm install
+  npm run dev
+  App → http://localhost:5173
+
+  Default Admin Login
+
+  ┌──────────┬────────────────┐
+  │          │                │
+  ├──────────┼────────────────┤
+  │ Email    │ admin@wsit.com │
+  ├──────────┼────────────────┤
+  │ Password │ admin123       │
+  └──────────┴────────────────┘
+
+
+
+
+
+
+
+
+
+
+
+
+
+  claude --resume 2aec4124-d02e-40f4-8d99-4dfc561cf257
